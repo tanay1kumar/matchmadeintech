@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import '../styles/ResultsScreen.css';
 import UserCard from '../components/UserCard';
-import tanay from '../assets/tanay.jpeg';
 import bannerLogo from '../assets/banner logo.png';
 import axios from 'axios';
+
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
 
 export default function ResultsScreen() {
   const [loading, setLoading] = useState(true);
@@ -48,7 +49,7 @@ export default function ResultsScreen() {
   useEffect(() => {
     const username = location.state;
 
-    axios.get(`https://lobster-app-fa8ny.ondigitalocean.app/find_matches/${username}`)
+    axios.get(`${API_URL}/find_matches/${username}`)
       .then(res => {
         if (res.data && res.data.success) {
           setMatches(res.data.matches);
